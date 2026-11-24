@@ -1,0 +1,33 @@
+name,state,latitude,longitude,elevation_m,pass,ikon_base,opening_date,travel_mode,airport,travel_hours,trip_cost_usd
+Snowshoe,WV,38.4089,-79.9934,1400,Ikon,yes,2026-11-25,drive,,6.0,450
+Blue Mountain,PA,40.8106,-75.5136,300,Ikon,yes,2026-12-10,drive,,7.5,500
+Camelback,PA,41.0517,-75.3553,600,Ikon,yes,2026-12-11,drive,,8.0,500
+Stratton,VT,43.1134,-72.9081,900,Ikon,yes,2026-11-25,drive,,11.0,650
+Killington,VT,43.6045,-72.8201,1000,Ikon,yes,2026-11-17,drive,,12.0,650
+Sugarbush,VT,44.1359,-72.9013,900,Ikon,yes,2026-11-21,drive,,12.5,650
+Sunday River,ME,44.4734,-70.8566,600,Ikon,yes,2026-11-15,fly,PWM,7.0,1000
+Tremblant,QC,46.2097,-74.5858,600,Ikon,yes,2026-11-26,fly,YUL,7.0,1100
+Arapahoe Basin,CO,39.6425,-105.8719,3500,Ikon,yes,2026-10-25,fly,DEN,7.0,1100
+Copper Mountain,CO,39.5022,-106.1497,3200,Ikon,yes,2026-11-06,fly,DEN,7.5,1100
+Winter Park,CO,39.8868,-105.7625,3000,Ikon,yes,2026-10-31,fly,DEN,7.5,1100
+Steamboat,CO,40.4572,-106.8045,2800,Ikon,yes,2026-11-21,fly,HDN,9.0,1200
+Alta,UT,40.5884,-111.6386,2900,Ikon,no,2026-11-20,fly,SLC,7.5,1150
+Snowbird,UT,40.583,-111.6508,2900,Ikon,yes,2026-11-27,fly,SLC,7.5,1150
+Brighton,UT,40.598,-111.5832,2800,Ikon,yes,2026-11-20,fly,SLC,7.5,1150
+Jackson Hole,WY,43.5875,-110.8279,2600,Ikon,no,2026-11-27,fly,JAC,9.0,1400
+Big Sky,MT,45.2857,-111.4012,2600,Ikon,yes,2026-11-25,fly,BZN,10.0,1400
+Taos,NM,36.596,-105.4545,3200,Ikon,yes,2026-11-26,fly,ABQ,10.0,1250
+Palisades Tahoe,CA,39.197,-120.2357,2300,Ikon,yes,2026-11-21,fly,RNO,10.0,1300
+Mammoth,CA,37.6308,-119.0326,2900,Ikon,yes,2026-11-13,fly,RNO,11.0,1350
+Whitetail,PA,39.7406,-77.9333,400,Epic,,2026-12-12,drive,,5.5,450
+Liberty,PA,39.763,-77.3753,300,Epic,,2026-12-19,drive,,5.5,450
+Roundtop,PA,40.1104,-76.9277,300,Epic,,2026-12-12,drive,,6.0,450
+Seven Springs,PA,40.023,-79.297,850,Epic,,2026-12-05,drive,,6.5,500
+Mount Snow,VT,42.9602,-72.9204,800,Epic,,2026-11-21,drive,,11.0,650
+Okemo,VT,43.4016,-72.717,800,Epic,,2026-11-21,drive,,11.5,650
+Stowe,VT,44.5303,-72.7814,900,Epic,,2026-11-21,drive,,12.5,700
+Keystone,CO,39.6045,-105.944,3000,Epic,,2026-10-30,fly,DEN,7.0,1100
+Breckenridge,CO,39.4817,-106.0384,3200,Epic,,2026-11-06,fly,DEN,7.0,1150
+Vail,CO,39.6061,-106.355,3100,Epic,,2026-11-13,fly,DEN,7.5,1200
+Park City,UT,40.6514,-111.508,2500,Epic,,2026-11-20,fly,SLC,7.0,1150
+Heavenly,CA,38.9353,-119.94,2600,Epic,,2026-11-20,fly,RNO,10.0,1300
