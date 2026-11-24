@@ -1,0 +1,24 @@
+# Spotify inspired theme: near black backgrounds, Spotify green accents, rounded pill buttons.
+[theme]
+base = "dark"
+primaryColor = "#1DB954"            # Spotify green: buttons, sliders, selected options
+backgroundColor = "#121212"         # main page
+secondaryBackgroundColor = "#242424" # inputs, cards, code boxes
+textColor = "#FFFFFF"
+linkColor = "#1ED760"
+linkUnderline = false
+borderColor = "#2A2A2A"
+showWidgetBorder = false
+font = "sans-serif"
+headingFontWeights = [800, 700, 700]
+baseRadius = "0.5rem"
+buttonRadius = "2rem"               # pill shaped buttons
+greenColor = "#1DB954"
+dataframeHeaderBackgroundColor = "#181818"
+dataframeBorderColor = "#2A2A2A"
+chartCategoricalColors = ["#1DB954", "#509BF5", "#F59B23", "#E8115B", "#B49BC8", "#2D46B9"]
+
+[theme.sidebar]
+backgroundColor = "#000000"         # Spotify's black side panel
+secondaryBackgroundColor = "#1A1A1A"
+borderColor = "#000000"

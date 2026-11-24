@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Runs alerts.py every day at 7 AM and 6 PM. Not active until you install it (see README). -->
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>local.ski-trip-ranker.alerts</string>
+    <key>WorkingDirectory</key>
+    <string>/Users/jacksonhomnick/Desktop/Claude/Portfolio Projects/ski-trip-ranker</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>/Users/jacksonhomnick/Desktop/Claude/Portfolio Projects/ski-trip-ranker/.venv/bin/python</string>
+        <string>alerts.py</string>
+        <string>--threshold</string>
+        <string>100</string>
+        <string>--pass</string>
+        <string>Ikon</string>
+    </array>
+    <key>StartCalendarInterval</key>
+    <array>
+        <dict><key>Hour</key><integer>7</integer><key>Minute</key><integer>0</integer></dict>
+        <dict><key>Hour</key><integer>18</integer><key>Minute</key><integer>0</integer></dict>
+    </array>
+    <key>StandardOutPath</key>
+    <string>/Users/jacksonhomnick/Desktop/Claude/Portfolio Projects/ski-trip-ranker/alerts.log</string>
+    <key>StandardErrorPath</key>
+    <string>/Users/jacksonhomnick/Desktop/Claude/Portfolio Projects/ski-trip-ranker/alerts.log</string>
+</dict>
+</plist>
