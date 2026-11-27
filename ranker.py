@@ -48,10 +48,10 @@ class Weights:
     per_inch_thin: float = 1      # each inch the base is below GOOD_BASE_IN
 
 
-def upcoming_weekends(weather):
+def upcoming_weekends(weather, today=None):
     """Return each Saturday whose Friday to Sunday trip fits in the forecast."""
     last_day = weather["date"].max()
-    today = date.today()
+    today = date.today() if today is None else today
     saturday = today + timedelta(days=(5 - today.weekday()) % 7)
     weekends = []
     while saturday + timedelta(days=1) <= last_day:
@@ -87,7 +87,8 @@ def allowed_on_pass(resort, pass_type, friday, sunday):
             and not in_blackout(friday, sunday))
 
 
-def rank_trips(resorts, weather, weights=None, pass_type="Any pass", hide_closed=True):
+def rank_trips(resorts, weather, weights=None, pass_type="Any pass", hide_closed=True,
+               today=None):
     """Score every resort for every upcoming weekend. Higher is better.
 
     Fresh snow and rain: Wednesday through Sunday, so it covers the storm
@@ -95,16 +96,17 @@ def rank_trips(resorts, weather, weights=None, pass_type="Any pass", hide_closed
     Wind: the gustiest of Saturday and Sunday. Base: snow depth on Saturday.
     """
     weights = weights or Weights()
+    today = date.today() if today is None else today
     # "pass" is a Python keyword, so give the column a usable name for itertuples.
     resorts = resorts.rename(columns={"pass": "pass_"})
 
     rows = []
-    for saturday in upcoming_weekends(weather):
+    for saturday in upcoming_weekends(weather, today=today):
         friday = saturday - timedelta(days=1)
         sunday = saturday + timedelta(days=1)
         wednesday = saturday - timedelta(days=3)
         week_before = wednesday - timedelta(days=7)
-        days_out = (saturday - date.today()).days
+        days_out = (saturday - today).days
 
         for resort in resorts.itertuples():
             is_open = resort.opening_date <= saturday
