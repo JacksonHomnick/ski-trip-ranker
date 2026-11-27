@@ -25,7 +25,7 @@ The page uses a Spotify inspired dark theme set in `.streamlit/config.toml`: nea
 ## Run it
 
 ```bash
-cd "/Users/jacksonhomnick/Desktop/Claude/Portfolio Projects/ski-trip-ranker"
+cd "/Users/jacksonhomnick/Desktop/Claude/SideProjects/ski-trip-ranker"
 ```
 
 ```bash
