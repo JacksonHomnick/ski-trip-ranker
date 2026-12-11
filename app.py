@@ -8,8 +8,9 @@ import streamlit as st
 
 from forecast import RESORTS_FILE, fetch_weather, load_resorts, sky_icon
 from history import add_history, load_history
-from ranker import (GOOD_BASE_IN, PASSES, RELIABLE_FORECAST_DAYS, WINDY_GUST_MPH,
-                    Weights, in_blackout, rank_trips, upcoming_weekends)
+from ranker import (GOOD_BASE_IN, PASSES, RELIABLE_FORECAST_DAYS, STORM_AREA_KM,
+                    WINDY_GUST_MPH, Weights, in_blackout, rank_trips, storm_area,
+                    upcoming_weekends)
 from summary import has_api_key, write_summary
 
 st.set_page_config(page_title="Ski Trip Ranker", page_icon="🎿", layout="wide")
@@ -361,6 +362,7 @@ def focus_on(resort_label, name):
     """Show this resort in Compare and Snow charts. Runs before the page redraws."""
     st.session_state["compare_first"] = resort_label
     st.session_state["daily_pick"] = name
+    st.session_state["storm_anchor"] = name
     st.session_state["focus_note"] = f"Showing {resort_label} in Compare and Snow charts below."
 
 
@@ -496,6 +498,7 @@ with tab_rank:
         row = ranking.iloc[rows_picked[0]]
         st.session_state["compare_first"] = row["resort"]
         st.session_state["daily_pick"] = row["name"]
+        st.session_state["storm_anchor"] = row["name"]
         st.info(f"Showing {row['resort']} in Compare and Snow charts.")
     st.session_state["last_row_pick"] = rows_picked
     with st.expander("Every trip, every weekend"):
@@ -559,7 +562,25 @@ with tab_snow:
     focus = st.session_state.get("daily_pick")
     if focus and focus not in defaults:
         defaults.append(focus)  # include the resort you clicked Details on
-    chosen = st.multiselect("Resorts", resorts["name"].tolist(), default=defaults)
+
+    # Storm area button: swap the chart to one resort and its neighbors, which
+    # usually get the same storms, to see which one got the most snow.
+    st.session_state.setdefault("storm_anchor", focus or defaults[0])
+    near_col, show_col, reset_col = st.columns([3, 2, 1], vertical_alignment="bottom")
+    near_col.selectbox("Storm area around", resorts["name"], key="storm_anchor")
+    if show_col.button("🌨️ Show storm area", width="stretch",
+                       help=f"This resort plus every resort within {STORM_AREA_KM} km. "
+                            "Resorts that close usually get the same storms."):
+        st.session_state["storm_list"] = storm_area(resorts, st.session_state["storm_anchor"])
+    if reset_col.button("↩️ Top 5", width="stretch", help="Back to the top 5 trips."):
+        st.session_state.pop("storm_list", None)
+
+    storm_list = st.session_state.get("storm_list")
+    if storm_list and len(storm_list) == 1:
+        st.caption(f"No other resort within {STORM_AREA_KM} km of {storm_list[0]}.")
+    elif storm_list:
+        st.caption(f"Storm area: {', '.join(storm_list)}.")
+    chosen = st.multiselect("Resorts", resorts["name"].tolist(), default=storm_list or defaults)
     if chosen:
         # One column per resort, one row per day: the shape line_chart wants.
         totals = weather.pivot(index="date", columns="name", values="running_total_in")

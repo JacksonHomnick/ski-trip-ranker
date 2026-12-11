@@ -4,6 +4,7 @@ Run it from the command line to print the top trips:
     python ranker.py
 """
 
+import math
 from dataclasses import dataclass
 from datetime import date, timedelta
 
@@ -14,6 +15,7 @@ from forecast import fetch_weather, load_resorts
 RELIABLE_FORECAST_DAYS = 7  # past this, forecasts are rough guesses
 WINDY_GUST_MPH = 35         # gusts above this start closing upper lifts
 GOOD_BASE_IN = 24           # a base below this skis thin
+STORM_AREA_KM = 200         # resorts this close usually get the same storms
 
 PASSES = ["Any pass", "Ikon", "Ikon Base", "Epic"]
 
@@ -67,6 +69,28 @@ def days_between(weather, name, start, end):
         & (weather["date"] >= start)
         & (weather["date"] <= end)
     ]
+
+
+def km_between(lat1, lon1, lat2, lon2):
+    """Straight line distance in km over the earth's surface."""
+    p1, p2 = math.radians(lat1), math.radians(lat2)
+    dp, dl = p2 - p1, math.radians(lon2 - lon1)
+    a = math.sin(dp / 2) ** 2 + math.cos(p1) * math.cos(p2) * math.sin(dl / 2) ** 2
+    return 6371 * 2 * math.asin(math.sqrt(a))
+
+
+def storm_area(resorts, name, radius_km=STORM_AREA_KM):
+    """The resort and every resort within radius_km of it, nearest first.
+
+    200 km keeps groups that share storms together: Vermont, the Cottonwood
+    canyons and Park City, Summit County, the Sierra.
+    """
+    anchor = resorts.loc[resorts["name"] == name].iloc[0]
+    distances = [
+        (km_between(anchor["latitude"], anchor["longitude"], r.latitude, r.longitude), r.name)
+        for r in resorts.itertuples()
+    ]
+    return [n for km, n in sorted(distances) if km <= radius_km]
 
 
 def in_blackout(friday, sunday):
