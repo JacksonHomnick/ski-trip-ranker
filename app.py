@@ -412,9 +412,7 @@ if has_api_key():
             st.info(f"**Claude's take:** {get_summary(top_csv)}")
     except RuntimeError as error:
         st.warning(str(error))
-else:
-    st.caption("Tip: add ANTHROPIC_API_KEY to a .env file in this folder to get "
-               "Claude's plain English pick here.")
+# Without a key the section stays hidden; the README explains how to turn it on.
 
 with st.expander("How scoring works"):
     st.markdown(SCORING_EXPLAINED)

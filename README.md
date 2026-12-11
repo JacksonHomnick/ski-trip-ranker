@@ -2,6 +2,8 @@
 
 Ranks Ikon and Epic ski weekends from Raleigh by fresh snow, weather, travel time, and trip cost, so you can see in one page whether this weekend is worth a flight to Utah or a drive to West Virginia.
 
+**Live app:** [ski-trip-ranker.streamlit.app](https://ski-trip-ranker.streamlit.app)
+
 ## How it works
 
 1. `resorts.csv` lists 32 resorts (20 Ikon, 12 Epic) with coordinates, elevation, pass, Ikon Base access, 2026-27 opening date, travel mode, one way travel hours from Raleigh, and a rough trip cost.
