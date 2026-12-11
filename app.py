@@ -7,6 +7,7 @@ import pydeck as pdk
 import streamlit as st
 
 from forecast import RESORTS_FILE, fetch_weather, load_resorts, sky_icon
+from history import add_history, load_history
 from ranker import (GOOD_BASE_IN, PASSES, RELIABLE_FORECAST_DAYS, WINDY_GUST_MPH,
                     Weights, in_blackout, rank_trips, upcoming_weekends)
 from summary import has_api_key, write_summary
@@ -38,6 +39,7 @@ DISPLAY_NAMES = {
     "total_snow_in": "Total snow, 23 days (in)", "base_in": "Modeled base (in)",
     "max_gust_mph": "Max gust (mph)", "quality": "Snow", "fav": "⭐", "rain_in": "Rain (in)", "travel": "Travel",
     "trip_cost_usd": "Trip cost", "forecast": "Forecast", "snow_report": "Snow report",
+    "history": "20 season history",
 }
 
 # Hover help for the columns people ask about.
@@ -53,6 +55,9 @@ COLUMN_HELP = {
     "Snow": "Powder: 6+ in fresh and below freezing. Packed: some new snow. "
             "Firm or icy: little new snow. Slush: rain or highs above 38°.",
     "Forecast": f"Reliable: {RELIABLE_FORECAST_DAYS} days out or less. Rough guess: further out.",
+    "20 season history": "How this week of the season usually goes at this resort, "
+                         "from the 2006 to 07 through 2025 to 26 seasons. Context only; "
+                         "it doesn't change the score.",
 }
 
 SCORING_EXPLAINED = f"""
@@ -315,6 +320,7 @@ ranked = ranked.merge(
     on="resort",
 )
 ranked["snow_report"] = [snow_report_link(n, s) for n, s in zip(ranked["name"], ranked["state"])]
+ranked = add_history(ranked, load_history())
 
 # Each resort's best weekend, best first.
 best_per_resort = ranked.drop_duplicates("resort").reset_index(drop=True)
@@ -367,6 +373,8 @@ for column, (_, trip) in zip(st.columns(3), best_per_resort.head(3).iterrows()):
                          f"{trip['max_gust_mph']:g} mph, {trip['rain_in']:g} in of rain. "
                          f"Forecast {trip['forecast']}.")
         st.write(f"❄️ {trip['fresh_snow_in']} in fresh snow · {trip['quality']}")
+        if trip["history"]:
+            st.caption(f"📈 {trip['history']}")
         # Friday to Sunday at a glance: sky, high and low.
         days = weather[(weather["name"] == trip["name"])
                        & (weather["date"] >= trip["weekend"] - timedelta(days=1))
@@ -473,7 +481,7 @@ with tab_rank:
     ranking["fav"] = ranking["name"].map(lambda n: "⭐" if n in favorites else "")
     ranking_columns = ["rank", "fav", "verdict", "quality", "resort", "pass", "weekend_label", "score", "why",
                        "fresh_snow_in", "total_snow_in", "base_in", "max_gust_mph", "rain_in",
-                       "travel", "trip_cost_usd", "forecast", "snow_report"]
+                       "travel", "trip_cost_usd", "forecast", "history", "snow_report"]
     event = st.dataframe(
         ranking[ranking_columns].rename(columns=DISPLAY_NAMES),
         width="stretch",
